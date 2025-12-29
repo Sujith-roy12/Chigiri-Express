@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Chigiri Express</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --accent: #ff006e;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            min-height: 90vh;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Left side - Branding */
+        .brand-side {
+            flex: 1;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-side::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--primary), transparent);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            opacity: 0.2;
+        }
+
+        .brand-side::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, var(--accent), transparent);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            opacity: 0.2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .logo-icon {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-text h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .brand-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        .brand-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .brand-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Right side - Form */
+        .form-side {
+            flex: 1;
+            background: white;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 15px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e1e5eb;
+            border-radius: var(--radius);
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(58, 134, 255, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #adb5bd;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 20px;
+            top: 42px;
+            color: var(--gray);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px rgba(58, 134, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.5s ease;
+            display: none;
+        }
+
+        .alert-success {
+            background-color: rgba(6, 214, 160, 0.1);
+            border-left: 5px solid var(--success);
+            color: #0a8754;
+        }
+
+        .alert-error {
+            background-color: rgba(255, 0, 110, 0.1);
+            border-left: 5px solid var(--accent);
+            color: #b3004d;
+        }
+
+        .alert i {
+            font-size: 22px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .brand-side, .form-side {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-side, .form-side {
+                padding: 30px 20px;
+            }
+            
+            .logo-text h1 {
+                font-size: 26px;
+            }
+            
+            .brand-content h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left side - Branding -->
+        <div class="brand-side">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-train"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Chigiri Express</h1>
+                    <p>Fast & Reliable Train Services</p>
+                </div>
+            </div>
+            
+            <div class="brand-content">
+                <h2>Start Your Journey With Us</h2>
+                <p>Create an account to book tickets, manage your trips, and enjoy exclusive benefits with Chigiri Express.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Fast Booking</h4>
+                            <p>Book tickets in under 60 seconds</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Secure Payments</h4>
+                            <p>Your data is protected with encryption</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-ticket-alt"></i>
+                        <div>
+                            <h4>Digital Tickets</h4>
+                            <p>Access your tickets anytime, anywhere</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right side - Form -->
+        <div class="form-side">
+            <div class="form-header">
+                <h2>Create Account</h2>
+                <p>Join thousands of travelers using Chigiri Express</p>
+            </div>
+            
+            <div class="alert" id="alert">
+                <i class="fas fa-info-circle"></i>
+                <div id="alert-message">Alert message will appear here</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" class="form-input" placeholder="Enter your full name">
+                <div class="input-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email">
+                <div class="input-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-input" placeholder="Create a password">
+                <div class="input-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="register()">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+            
+            <div class="form-footer">
+                <p>Already have an account? <a href="login.html">Log In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function register() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Get alert element
+            const alert = document.getElementById('alert');
+            const alertMessage = document.getElementById('alert-message');
+            const alertIcon = alert.querySelector('i');
+            
+            // Validate inputs
+            if (!name || !email || !password) {
+                alert.className = 'alert alert-error';
+                alertMessage.textContent = 'Please fill in all fields';
+                alertIcon.className = 'fas fa-exclamation-circle';
+                alert.style.display = 'flex';
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert.className = 'alert alert-error';
+                alertMessage.textContent = 'Password must be at least 6 characters';
+                alertIcon.className = 'fas fa-exclamation-circle';
+                alert.style.display = 'flex';
+                return;
+            }
+            
+            // Show loading state
+            alert.className = 'alert';
+            alertMessage.textContent = 'Creating your account...';
+            alertIcon.className = 'fas fa-spinner fa-spin';
+            alert.style.display = 'flex';
+            
+            try {
+                // Call the API
+                const response = await fetch("http://localhost:5000/api/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                if (response.ok) {
+                    // Success
+                    alert.className = 'alert alert-success';
+                    alertMessage.textContent = 'Account created successfully! Redirecting...';
+                    alertIcon.className = 'fas fa-check-circle';
+                    
+                    // Redirect to login page after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 2000);
+                } else {
+                    // Handle error from API
+                    const errorData = await response.json();
+                    alert.className = 'alert alert-error';
+                    alertMessage.textContent = errorData.message || 'Registration failed. Please try again.';
+                    alertIcon.className = 'fas fa-exclamation-circle';
+                }
+            } catch (error) {
+                // Network error
+                alert.className = 'alert alert-error';
+                alertMessage.textContent = 'Network error. Please check your connection.';
+                alertIcon.className = 'fas fa-exclamation-circle';
+            }
+        }
+        
+        // Allow Enter key to submit form
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                register();
+            }
+        });
+    </script>
+</body>
+</html>
