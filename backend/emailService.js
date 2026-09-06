@@ -3,9 +3,9 @@ const nodemailer = require("nodemailer");
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: "sujithroy0812@gmail.com",
+    user: "abc@gmail.com",
     // ⚠️ SECURITY NOTE: Ideally, keep this in an .env file, but I have kept it here as requested.
-    pass: "cfxedjajjujjmnmk" 
+    pass: "xxxxxxxxxxxxxxx" 
   }
 });
 
