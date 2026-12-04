@@ -1,4 +1,4 @@
-🚆 Chigiri Express
+🚆 Chigiri Express.
 
 Chigiri Express is a web-based ticket booking system developed as part of the Web Technology and Software Engineering project. The application allows users to book tickets online by selecting source and destination stops between Hubli and Dharwad, avoiding long queues and saving time.
 
